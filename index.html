@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educational Journey</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>My Educational Journey</header>
+<div class="container">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-images">
+      <img src="images/School_image.jpg" alt="School" onclick="updateContent('school')">
+      <img src="images/College_image.jpg" alt="College" onclick="updateContent('college')">
+      <img src="images/Ug_College.jpg" alt="UG" onclick="updateContent('ug')">
+    </div>
+    <div class="sidebar-info" id="sidebar-info">
+      <!-- content will be loaded via JS -->
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <img src="images/School_image.jpg" alt="Large Image" id="main-image">
+    <div class="main-address" id="main-address">
+      Address: 123 School Street, City, State
+    </div>
+  </div>
+</div>
+
+<script>
+const data = {
+  school: {
+    image: "images/School_image.jpg",
+    address: "At Shivankhed KD, Tal. Ahmedpur, Dist. Latur,Pin Code 413514",
+    name: "Z.P. Primary School Shivankhed KD",
+    info: [
+      "Z. P. primary School Shivankhed KD is a government-run primary school dedicated to providing quality education to children in the Shivankhed area.",
+      "The school encourages participation in cultural programs, sports, and community awareness initiatives.",
+      "The school focuses on building strong foundational skills in reading, writing, and arithmetic while promoting overall personality development through co-curricular activities."
+    ]
+  },
+  college: {
+    image: "images/College_image.jpg",
+    address: "Puranmal Lahoti Government Polytechnic,MSH-3 Road, Latur – 413531, Maharashtra.",
+    name: "Puranmal Lahoti PolyTechnic College, Latur",
+    info: [
+      "Puranmal Lahoti Government Polytechnic, Latur, is one of the well-known technical institutes in Maharashtra.",
+      "It offers diploma courses in various engineering disciplines and is recognized by the Government of Maharashtra and the All India Council for Technical Education (AICTE), New Delhi."
+    ]
+  },
+  ug: {
+    image: "images/Ug_College.jpg",
+    address: "Shree Tuljabhavani College of Engineering, Ausa Road, Tuljapur, Maharashtra – 413601.",
+    name: "Shree Tuljabhawani College Of Engineering Tuljapur",
+    info: [
+      "Shree Tuljabhavani College of Engineering, Tuljapur, established in 1983, is one of the reputed engineering institutes in Osmanabad district, Maharashtra.",
+      "The college is affiliated with Dr. Babasaheb Ambedkar Technological University (DBATU), Lonere, and is approved by AICTE, New Delhi."
+    ]
+  }
+};
+
+// Convert info array to an unordered list HTML
+function infoToList(infoArr) {
+  return "<ul class='info-list'>" + infoArr.map(p => `<li>${p}</li>`).join('') + "</ul>";
+}
+
+function updateContent(key) {
+  document.getElementById("main-image").src = data[key].image;
+  document.getElementById("main-address").innerText = "Address: " + data[key].address;
+  document.getElementById("sidebar-info").innerHTML = `
+    <strong>Name:</strong> ${data[key].name}<br>
+    <strong>Info:</strong>
+    ${infoToList(data[key].info)}
+  `;
+}
+
+// Default load
+updateContent('school');
+</script>
+</body>
+</html>
